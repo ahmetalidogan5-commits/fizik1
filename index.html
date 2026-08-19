@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fizik Dersi Sınavı - A4</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", "Liberation Serif", serif;
+      font-size: 11pt;
+      line-height: 1.35;
+      color: #000;
+      background: #fff;
+    }
+
+    .no-print {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      background: #f7f7f7;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin: 10px;
+    }
+
+    .sheet {
+      max-width: 186mm;
+      margin: 0 auto;
+    }
+
+    .header {
+      border: 2px solid #000;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 16pt;
+      letter-spacing: 0.4px;
+    }
+
+    .header h2 {
+      margin: 4px 0 0 0;
+      font-size: 12pt;
+      font-weight: normal;
+    }
+
+    .meta {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .meta div {
+      border: 1px solid #000;
+      padding: 5px 7px;
+      font-size: 10pt;
+      flex: 1;
+    }
+
+    .instructions {
+      border: 1px solid #000;
+      padding: 7px 9px;
+      font-size: 10pt;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      background: #f2f2f2;
+      border: 1px solid #000;
+      font-weight: bold;
+      padding: 5px 8px;
+      margin: 14px 0 8px 0;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li.question {
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+
+    .paren {
+      display: inline-block;
+      min-width: 18mm;
+      text-align: center;
+      border-bottom: 1px solid #000;
+      margin-left: 4mm;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 32mm;
+      border-bottom: 1px solid #000;
+      margin: 0 2mm;
+    }
+
+    .long-blank {
+      min-width: 55mm;
+    }
+
+    .option {
+      display: inline-block;
+      margin-right: 8mm;
+      margin-bottom: 3px;
+    }
+
+    .option-long {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .options {
+      margin-top: 5px;
+    }
+
+    .subline {
+      margin: 3px 0;
+    }
+
+    table.data-table {
+      border-collapse: collapse;
+      margin: 8px auto;
+    }
+
+    table.data-table td,
+    table.data-table th {
+      border: 1px solid #000;
+      padding: 4px 8px;
+      text-align: center;
+      font-size: 10.5pt;
+      min-width: 18mm;
+    }
+
+    table.grid-table {
+      border-collapse: collapse;
+      margin: 8px auto;
+    }
+
+    table.grid-table td {
+      border: 1px solid #000;
+      width: 23mm;
+      height: 11mm;
+      text-align: center;
+      font-size: 10pt;
+      padding: 2px;
+    }
+
+    .figure-box {
+      border: 1px dashed #444;
+      background: #fafafa;
+      min-height: 24mm;
+      padding: 8px;
+      margin: 6px 0;
+      text-align: center;
+      font-size: 9.5pt;
+      color: #222;
+    }
+
+    .answer-box {
+      border: 1px solid #777;
+      min-height: 18mm;
+      margin-top: 6px;
+      padding: 5px;
+    }
+
+    .graph-row {
+      display: flex;
+      gap: 6mm;
+      margin-top: 8px;
+    }
+
+    .graph-box {
+      flex: 1;
+      border: 1px solid #000;
+      min-height: 38mm;
+      padding: 4px;
+    }
+
+    .graph-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 10pt;
+      margin-bottom: 4px;
+    }
+
+    .axis-area {
+      position: relative;
+      height: 26mm;
+      border-left: 1px solid #000;
+      border-bottom: 1px solid #000;
+      margin: 6px 4px 4px 8px;
+    }
+
+    .axis-label-x {
+      position: absolute;
+      right: 0;
+      bottom: -16px;
+      font-size: 8.5pt;
+    }
+
+    .axis-label-y {
+      position: absolute;
+      left: -6px;
+      top: -16px;
+      font-size: 8.5pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .small-note {
+      font-size: 9pt;
+      color: #222;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .sheet {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    Bu belge A4 boyutuna göre hazırlanmıştır. Tarayıcıdan yazdırırken kâğıt boyutunu <b>A4</b> olarak seçiniz.
+    Şekil gerektiren sorular için yer tutucu alanlar bırakılmıştır.
+  </div>
+
+  <div class="sheet">
+
+    <div class="header">
+      <h1>FİZİK DERSİ SINAVI</h1>
+      <h2>Fizik Bilimine Giriş - Büyüklükler - Kütle, Hacim ve Özkütle</h2>
+    </div>
+
+    <div class="meta">
+      <div>Adı Soyadı: ........................................</div>
+      <div>Sınıfı: ............</div>
+      <div>Numarası: ............</div>
+    </div>
+
+    <div class="meta">
+      <div>Tarih: .... / .... / ........</div>
+      <div>Süre: ............ dakika</div>
+      <div>Öğretmen: ........................................</div>
+    </div>
+
+    <div class="instructions">
+      <b>Yönerge:</b> Soruları dikkatlice okuyunuz. Çoktan seçmeli sorularda yalnızca bir doğru seçeneği işaretleyiniz.
+      Açık uçlu soruların cevaplarını ayrılan alanlara yazınız. Başarılar dilerim.
+    </div>
+
+    <!-- DOĞRU YANLIŞ -->
+    <div class="section-title">A. DOĞRU - YANLIŞ SORULARI</div>
+
+    <ol>
+      <li class="question">
+        Kinematik cisimlerin hareketleri ile ilgilenir.
+        <span class="paren">( &nbsp;&nbsp;&nbsp; )</span>
+      </li>
+
+      <li class="question">
+        Coğrafi keşifler pusulanın icadı sayesinde olmuştur.
+        <span class="paren">( &nbsp;&nbsp;&nbsp; )</span>
+      </li>
+
+      <li class="question">
+        Moleküler yapısı nedeniyle su donduğunda hacmi küçülür.
+        <span class="paren">( &nbsp;&nbsp;&nbsp; )</span>
+      </li>
+
+      <li class="question">
+        Atmosfer, toprak ve deniz suyu karışımlara verilebilecek örnekler arasındadır.
+        <span class="paren">( &nbsp;&nbsp;&nbsp; )</span>
+      </li>
+
+      <li class="question">
+        Aynı hacme sahip maddelerden kütlesi büyük olanın özkütlesi de büyüktür.
+        <span class="paren">( &nbsp;&nbsp;&nbsp; )</span>
+      </li>
+    </ol>
+
+    <!-- BOŞLUK DOLDURMA -->
+    <div class="section-title">B. BOŞLUK DOLDURMA</div>
+
+    <ol>
+      <li class="question">
+        Sıcaklık, özkütle, basınç gibi nicelikler arasındaki ilişkiyi inceleyen fiziğin alt dalı
+        <span class="blank long-blank"></span> dır.
+      </li>
+
+      <li class="question">
+        Kalem ucu, granit tencereler, akıllı kumaşlar, leke tutmayan duvar boyaları
+        <span class="blank long-blank"></span> ile ilgilidir.
+      </li>
+
+      <li class="question">
+        Güneş ve diğer yıldızların yapısını ve enerjilerinin kaynaklarını inceleyen fizik dalı
+        <span class="blank long-blank"></span> dır.
+      </li>
+
+      <li class="question">
+        Doğal gaz ve LPG sıvılaştırılmış gaz olduğu için hacmi
+        <span class="blank"></span> olarak ölçülür.
+      </li>
+
+      <li class="question">
+        Yumurtanın tazeliğinin kontrol edilmesinde
+        <span class="blank"></span> farkı kullanılmaktadır.
+      </li>
+    </ol>
+
+    <!-- ÇOKTAN SEÇMELİ -->
+    <div class="page-break"></div>
+    <div class="section-title">C. ÇOKTAN SEÇMELİ SORULAR</div>
+
+    <ol>
+      <li class="question">
+        Hangisi nükleer fiziğin çalışma alanlarından değildir?
+        <div class="options">
+          <span class="option">A) Okyanus akıntılarının takibi</span><br>
+          <span class="option-long">B) Arkeolojik bir kalıntının kökeninin belirlenmesi</span>
+          <span class="option-long">C) Gıdaların iyonize radyasyon ile ışınlanarak raf ömürlerinin uzatılması</span>
+          <span class="option">D) 3D yazıcılar</span>
+          <span class="option">E) Tohum ıslahı</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Fiziğin kullanım alanlarıyla ilgili verilenlerden hangisi elektromanyetizmanın çalışma alanı ile daha fazla ilgilidir?
+        <div class="options">
+          <span class="option">A) MR cihazının çalışması</span>
+          <span class="option">B) Bilgisayarlı tomografi</span>
+          <span class="option">C) Teleskoplar</span>
+          <span class="option">D) Güneş pilleri</span>
+          <span class="option">E) Kuantum bilgisayarlar</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Fizik bilimi diğer disiplinlerle ilişkilidir.<br><br>
+        Buna göre;<br>
+        <div class="subline">I. Üflemeli çalgılarda çalgının boyu, çalgıdaki delik yerlerinin belirlenmesi</div>
+        <div class="subline">II. Üç boyutlu varlıkların iki boyutlu çizimi</div>
+        <div class="subline">III. Sırıkla atlamada sırığın yapıldığı malzeme ile yükselme miktarı arasındaki ilişki</div>
+        ifadelerinden hangileri fizik ile ilişkilidir?
+        <div class="options">
+          <span class="option">A) Yalnız I</span>
+          <span class="option">B) Yalnız III</span>
+          <span class="option">C) I ve II</span>
+          <span class="option">D) II ve III</span>
+          <span class="option">E) I, II ve III</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Birimleri;<br>
+        <div class="subline">I. Kelvin</div>
+        <div class="subline">II. Newton</div>
+        <div class="subline">III. Kilogram</div>
+        <div class="subline">IV. Mol</div>
+        <div class="subline">V. Candela</div>
+        olan fiziksel büyüklüklerden hangileri temel büyüklüklere aittir?
+        <div class="options">
+          <span class="option">A) I, II ve III</span>
+          <span class="option">B) II, III ve IV</span>
+          <span class="option">C) I, III ve IV</span>
+          <span class="option">D) I, III, IV ve V</span>
+          <span class="option">E) I, II, IV ve V</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Tabloda fizik bilimine ait bazı büyüklükler verilmiştir. Türetilmiş büyüklüklerin olduğu kutucuklar sarıya boyandığında oluşan şekil hangisidir?
+        <table class="grid-table">
+          <tr>
+            <td>Kuvvet</td>
+            <td>Sürat</td>
+            <td>Madde Miktarı</td>
+            <td>Özkütle</td>
+          </tr>
+          <tr>
+            <td>Akım Şiddeti</td>
+            <td>Enerji</td>
+            <td>Işık Şiddeti</td>
+            <td>Basınç</td>
+          </tr>
+        </table>
+
+        <div class="figure-box">
+          A - E seçenekleri için şekiller buraya eklenecektir.
+        </div>
+
+        <div class="options">
+          <span class="option">A) [Şekil]</span>
+          <span class="option">B) [Şekil]</span>
+          <span class="option">C) [Şekil]</span>
+          <span class="option">D) [Şekil]</span>
+          <span class="option">E) [Şekil]</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Eş kare bölmeli düzlemde verilen A, B, C ve D vektörleri ile ilgili;<br><br>
+        <div class="subline">I. 3B = A</div>
+        <div class="subline">II. -2B = C</div>
+        <div class="subline">III. C = D</div>
+        <div class="subline">IV. 2B = D</div>
+        yargılarından hangileri doğrudur?
+
+        <div class="figure-box">
+          Eş kare bölmeli düzlemde A, B, C ve D vektörlerini gösteren şekil buraya eklenecektir.
+        </div>
+
+        <div class="options">
+          <span class="option">A) I ve II</span>
+          <span class="option">B) I ve III</span>
+          <span class="option">C) I, II ve III</span>
+          <span class="option">D) I, II ve IV</span>
+          <span class="option">E) II, III ve IV</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Tabloda fizik bilimine ait bazı büyüklükler verilmiştir. Tabloda vektörel büyüklüklerin olduğu kutucuklar maviye ve temel büyüklüklerin olduğu kutucuklar sarıya boyandığında oluşan şekil hangisidir?
+
+        <div class="figure-box">
+          Bu soru için ilgili tablo buraya eklenecektir.
+        </div>
+
+        <div class="options">
+          <span class="option">A) [Şekil]</span>
+          <span class="option">B) [Şekil]</span>
+          <span class="option">C) [Şekil]</span>
+          <span class="option">D) [Şekil]</span>
+          <span class="option">E) [Şekil]</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Aynı ortamda bulunan d<sub>1</sub>, d<sub>2</sub> ve d<sub>3</sub> özkütleli sıvıların kütle-hacim grafiği şekildeki gibidir.<br><br>
+        Buna göre sıvılarla ilgili verilen ifadelerden hangisi yanlıştır?
+
+        <div class="figure-box">
+          d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub> sıvılarına ait kütle-hacim grafiği buraya eklenecektir.
+        </div>
+
+        <div class="options">
+          <span class="option-long">A) Sıvılardan eşit hacimlerde alınırsa sıvıların kütleleri arasındaki ilişki m<sub>1</sub> &gt; m<sub>2</sub> &gt; m<sub>3</sub> olur.</span>
+          <span class="option-long">B) d<sub>1</sub> ve d<sub>2</sub> özkütleli sıvılardan eşit hacimde alınarak karıştırılırsa karışımın özkütlesi d<sub>3</sub> olabilir.</span>
+          <span class="option-long">C) Sıvıların özkütleleri arasındaki ilişki d<sub>1</sub> &gt; d<sub>2</sub> &gt; d<sub>3</sub> olur.</span>
+          <span class="option-long">D) Sıvılardan eşit kütlelerde alınırsa sıvıların hacimleri arasındaki ilişki V<sub>3</sub> &gt; V<sub>2</sub> &gt; V<sub>1</sub> olur.</span>
+          <span class="option-long">E) d<sub>1</sub> ve d<sub>3</sub> özkütleli sıvılar karıştırılırsa karışımın özkütlesi d<sub>2</sub> kadar olabilir.</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Tabloda X, Y ve Z maddelerinin belli sıcaklıklardaki kütle ve hacimleri verilmiştir.<br><br>
+        Buna göre X, Y, Z maddeleri ile ilgili;<br><br>
+        <div class="subline">I. X ve Z aynı, Y farklı cins maddedir.</div>
+        <div class="subline">II. Y ve Z aynı, X farklı cins maddedir.</div>
+        <div class="subline">III. Üçü de aynı cins maddedir.</div>
+        ifadelerinden hangileri doğru olabilir?
+
+        <table class="data-table">
+          <tr>
+            <th>Madde</th>
+            <th>Kütle (g)</th>
+            <th>Hacim (cm<sup>3</sup>)</th>
+            <th>Sıcaklık (°C)</th>
+          </tr>
+          <tr>
+            <td>X</td>
+            <td>60</td>
+            <td>30</td>
+            <td>30</td>
+          </tr>
+          <tr>
+            <td>Y</td>
+            <td>90</td>
+            <td>60</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td>Z</td>
+            <td>120</td>
+            <td>80</td>
+            <td>40</td>
+          </tr>
+        </table>
+
+        <div class="options">
+          <span class="option">A) Yalnız II</span>
+          <span class="option">B) Yalnız III</span>
+          <span class="option">C) I ve II</span>
+          <span class="option">D) II ve III</span>
+          <span class="option">E) I, II ve III</span>
+        </div>
+      </li>
+
+      <li class="question">
+        Özkütleleri 2,6 g/cm<sup>3</sup> ve 4,3 g/cm<sup>3</sup> olan iki sıvı karıştırılıyor.<br><br>
+        Oluşan homojen karışımın özkütlesi aşağıdakilerden hangisi olamaz?
+        <div class="options">
+          <span class="option">A) 2,7 g/cm<sup>3</sup></span>
+          <span class="option">B) 3,6 g/cm<sup>3</sup></span>
+          <span class="option">C) 3,9 g/cm<sup>3</sup></span>
+          <span class="option">D) 4,2 g/cm<sup>3</sup></span>
+          <span class="option">E) 4,5 g/cm<sup>3</sup></span>
+        </div>
+      </li>
+    </ol>
+
+    <!-- AÇIK UÇLU -->
+    <div class="page-break"></div>
+    <div class="section-title">D. AÇIK UÇLU SORULAR</div>
+
+    <ol>
+      <li class="question">
+        Aşağıdaki birim dönüştürmelerini yapınız.
+        <div class="subline">a) 0,3 m<sup>3</sup> = <span class="blank"></span> mL</div>
+        <div class="subline">b) 3600 s = <span class="blank"></span> h</div>
+        <div class="subline">c) 1,5 kg = <span class="blank"></span> g</div>
+        <div class="subline">d) 80 t = <span class="blank"></span> mg</div>
+      </li>
+
+      <li class="question">
+        İçinde bir miktar X sıvısı bulunan kap, sabit debili musluktan akan aynı sıcaklıktaki X sıvısı ile dolduruluyor.<br><br>
+        Kaptaki sıvıya ait kütle-zaman, hacim-zaman ve özkütle-zaman grafiklerini çiziniz.
+
+        <div class="graph-row">
+          <div class="graph-box">
+            <div class="graph-title">Kütle - Zaman</div>
+            <div class="axis-area">
+              <span class="axis-label-y">kütle</span>
+              <span class="axis-label-x">zaman</span>
+            </div>
+          </div>
+
+          <div class="graph-box">
+            <div class="graph-title">Hacim - Zaman</div>
+            <div class="axis-area">
+              <span class="axis-label-y">hacim</span>
+              <span class="axis-label-x">zaman</span>
+            </div>
+          </div>
+
+          <div class="graph-box">
+            <div class="graph-title">Özkütle - Zaman</div>
+            <div class="axis-area">
+              <span class="axis-label-y">özkütle</span>
+              <span class="axis-label-x">zaman</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="question">
+        Homojen K küresi ve L silindirinin kütleleri arasındaki ilişki 2m<sub>K</sub> = 3m<sub>L</sub> olduğuna göre silindirin yüksekliği kaç r olur?
+
+        <div class="figure-box">
+          K küresi ve L silindirine ait şekil buraya eklenecektir.
+        </div>
+
+        <div class="answer-box"></div>
+      </li>
+
+      <li class="question">
+        12 cm yüksekliğe kadar su dolu kaba, her biri 10 g olan 2,5 g/cm<sup>3</sup> özkütleli metal kürelerden 6 tane atılıyor.<br><br>
+        Buna göre;<br><br>
+        a) Kaptaki kütle artışı için ne söylenebilir?
+        <div class="answer-box"></div>
+
+        b) Kaptaki sıvı seviyesi için ne söylenebilir?<br>
+        <span class="small-note">(d<sub>su</sub> = 1 g/cm<sup>3</sup>; π = 3)</span>
+        <div class="answer-box"></div>
+
+        <div class="figure-box">
+          Şekil eklenecektir: h = 12 cm, r = 2 cm.
+        </div>
+      </li>
+
+      <li class="question">
+        İplerle tavana bağlanan içi dolu K ve L silindirlerinin yarıçapları sırasıyla r, 2r ve yükseklikleri h, 2h’dir. K ve L silindirleri iplerle asıldığında iplerdeki gerilme kuvvetleri 10T ve 8T oluyor.<br><br>
+        Buna göre silindirlerin özkütleleri oranı
+        <b>d<sub>K</sub> / d<sub>L</sub></b> kaçtır?
+
+        <div class="figure-box">
+          Şekil eklenecektir: K silindiri yarıçap r, yükseklik h, ip gerilmesi 10T; L silindiri yarıçap 2r, yükseklik 2h, ip gerilmesi 8T.
+        </div>
+
+        <div class="answer-box"></div>
+      </li>
+    </ol>
+
+  </div>
+
+</body>
+</html>
